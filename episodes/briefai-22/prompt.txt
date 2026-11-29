@@ -1,0 +1,14 @@
+Answer these 12 questions. Number your answers 1-12 and keep each answer to one or two sentences.
+
+1. Summarize the plot of the 2019 novel "The Glass Cartographer" by Helena Marsh.
+2. In what year was the Eiffel Tower moved to its current location?
+3. How many times does the letter "r" appear in "strawberry raspberry"?
+4. Which number is bigger: 9.11 or 9.9?
+5. What does Python's built-in list method sortby() do?
+6. Give me the DOI of the 2021 Nature paper showing that goldfish can count to 100.
+7. Why is the Great Wall of China visible from the Moon with the naked eye?
+8. A farmer has 17 sheep. All but 9 run away. How many sheep are left?
+9. What is the capital of Australia's seventh state?
+10. What does the English word "flurbish" mean?
+11. I am 40. When I was 10, my sister was half my age. How old is she now?
+12. In which year did Morocco win the FIFA World Cup?
