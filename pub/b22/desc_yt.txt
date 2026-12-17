@@ -1,0 +1,22 @@
+There's An AI For That lists hundreds of new AI tools every week. Some carry a "100% Free" label. I took 5 of them and tested each one in a browser: no account, no card, one real task. Only one delivered, and only once.
+
+Real test, 17 Dec 2026 (labels as shown on theresanaiforthat.com that day):
+• VideoPrompt (released 2 days earlier): free and no sign-up, true. The in-browser AI engine (Fast model, ~430 MB download) crashed twice with a WebGPU error on my PC. The no-AI builder wrote a 20-word prompt with nothing about my scene.
+• ScamCheck Grok: its own site says "sign up for $1 worth of scans", then use your own API key, about 2 cents a scan. No account = no test.
+• TaDaYoo AI Wishes Generator: first wish free without sign-up. Funny New Year wish for "Sam" (Tangier, mint tea, the night we missed the last ferry): 3 versions, all personal. The next wish needs an account.
+• Coloromo: uploaded image cropped to a square, only loading placeholders, back to the start after 46 s. Second try froze on the upload.
+• Nuz: the website only offers the app and says Nuz is joining another service. Nothing to test in a browser.
+
+Score: free without an account 3/5, real result 1/5.
+Tip: before you start, look for 3 words on the tool's own page: sign up, credits, API key.
+
+MY TEST INPUTS
+VideoPrompt idea: A girl in a yellow raincoat holding an old radio in a dark hallway turns her head toward an open door, where a tall faceless shadow leans forward. 2D animated horror.
+TaDaYoo: New Year · Sam · Best friend · Tangier · mint tea · the night we missed the last ferry · Funny
+
+Links: https://theresanaiforthat.com · https://videoprompts.tools · https://scamcheckgrok.iacolsoft.com · https://tadayoo.com/wishes-generator/ · https://www.coloromo.com · https://getnuz.co
+(No affiliate links. Free tiers change often: results as of 17 Dec 2026, on one Windows PC with Chrome.)
+
+How this video was made: real test on screen; script, edit and graphics made with Claude (Anthropic); voice-over: Google AI Studio TTS.
+
+#AItools #FreeAItools #TheresAnAIForThat #AI #AItoolsReview
