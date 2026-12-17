@@ -1,0 +1,26 @@
+Gemini's new image model Nano Banana 3 is free for everyone 18+ since 8 December 2026. I tested it on a free account, on screen, with real photos: 6 edits, timed and checked.
+
+What I tested (free Gemini account, no subscription):
+0:00 The result
+0:14 Where to find it (Gemini, Images)
+0:28 Edit 1: change one thing (16.8 s, 1.4% of the left of the frame changed)
+0:53 Edit 2: Select, then delete the blanket (31.3 s)
+1:15 Edit 3: Erase brush on a blurry curtain (16.8 s)
+1:30 Edit 4: Resize to 9:16 (13.1 s, check your edges)
+1:43 Edit 5: transparent PNG for a shop (15.8 s, 82% fully transparent)
+1:56 Edit 6: text on a sign, spelled right (31.2 s)
+2:08 2 limits of the free plan
+2:25 The 5 moves
+
+My exact prompts:
+1) Change only the sofa to dark green velvet. Keep everything else exactly the same.
+2) Modify, Select, Couverture (blanket), Delete. No prompt needed.
+3) Modify, Erase, paint over the curtain, confirm.
+4) Modify, Resize, 9:16.
+5) Cut out the front cup with its saucer and put it on a transparent background, as a PNG for my online shop.
+6) Add a small hand-painted wooden sign on the blue wall that says "Welcome to Chefchaouen" in white letters. Keep everything else the same.
+
+Limits seen on the free plan: downloads come back smaller (1920 px photo returned at 1344 px). Every image carries Google's invisible SynthID watermark.
+
+Photos: Pexels (free licence).
+#Gemini #NanoBanana3 #AIphotoediting #AItools #BriefAI
