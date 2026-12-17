@@ -12,8 +12,15 @@ ev = []
 for s in segs:
     f = f'{B}/sfx_{s}.json'
     if os.path.exists(f): ev += [(off[s] + e[0], e[1], e[2]) for e in json.load(open(f))]
-ev = [(t, n, min(g, -20)) for t, n, g in ev if n == 'click']  # Alae 17/12: no whoosh/pop/buzz/riser/ding
-sfx_track(ev, total, B + '/sfx.wav')
+import numpy as np, wave
+def rd(n):
+    w = wave.open(f'/home/claude/tempo-assets/tools/sfx2/{n}.wav'); return np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2).astype(np.float32) / 32767
+mix = np.zeros((int(total * 48000) + 96000, 2), np.float32); last = {}
+for t, n, g in sorted(ev):
+    if n in last and t - last[n] < (0.035 if n in ('tick', 'type') else 0.09): continue  # never machine-gun the same sound
+    last[n] = t; x = rd(n) * 10 ** (g / 20); i = int(t * 48000); mix[i:i + len(x)] += x[:len(mix) - i]
+mix = mix[:int(total * 48000)]
+with wave.open(B + '/sfx.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(48000); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
 run(['ffmpeg', '-loglevel', 'error', '-y', '-i', EP + '/voice/vo.wav', '-i', B + '/sfx.wav', '-filter_complex',
      '[0:a]aresample=48000,aformat=channel_layouts=stereo[v];[v][1:a]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
      '-map', '[a]', '-c:a', 'aac', '-b:a', '192k', B + '/audio.m4a'])

@@ -14,6 +14,25 @@ G.SCRIPT.clear()
 for blk in re.split(r'\n\n(?=S\d+ \[)', open(EP + '/script_vids.md').read())[1:]:
     h, b = blk.split('\n', 1); G.SCRIPT[h.split()[0]] = ' '.join(b.split())
 GEMB = (66, 133, 244); TEAL = (0, 190, 170); BLK = (12, 13, 20)
+# ---------- auto sound design: every element that animates in gets its own sound, at the exact frame ----------
+AUTO = []; NOW = [0.0]; SEEN = set(); ST = {'shot': 0, 'n': 0}
+def _reg(key, name, g, at=None):
+    if key in SEEN: return
+    SEEN.add(key); AUTO.append((NOW[0] if at is None else at, name, g))
+def _k(kind): ST['n'] += 1; return (kind, ST['shot'], ST['n'])
+_pill, _ring, _tag0, _counter0, _typecard = pill, ring, None, None, typecard
+def pill(im, xy, txt, col=ORANGE, a=1.0, *ar, **kw):
+    if 0 < a < 1: _reg(('pill', txt), 'tap', -27)
+    _pill(im, xy, txt, col, a, *ar, **kw)
+def ring(im, r, col=ORANGE, a=1.0, *ar, **kw):
+    k = _k('ring')
+    if 0 < a < 1: _reg(k, 'tap', -30)
+    _ring(im, r, col, a, *ar, **kw)
+def typecard(im, t, txt, t0=0.2, cps=60, *ar, **kw):
+    n = int(max(0, t - t0) * cps)
+    if 0 < n < len(txt) and txt[n - 1] != ' ': _reg(('type', ST['shot'], n // 2), 'type', -33)
+    _typecard(im, t, txt, t0, cps, *ar, **kw)
+
 
 def at(key, phrase, lead=0.15, tail=0.35):
     """approx. time (s, inside the section) where `phrase` is spoken — same char-share model as the captions"""
@@ -86,6 +105,8 @@ def crop_img(a, box):
     return cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 def card_on(base, path_or_im, cx, cy, h, a=1.0, radius=22, shadow=True, rot=0):
     im = photo(path_or_im) if isinstance(path_or_im, str) else path_or_im
+    k_ = _k('card')
+    if 0 < a < 1: _reg(k_, 'tap', -29)
     w = int(im.width * h / im.height); c = im.resize((w, int(h)), Image.LANCZOS)
     m = Image.new('L', c.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, int(h) - 1), radius=radius, fill=int(255 * a))
     if c.mode == 'RGBA': m = Image.fromarray(np.minimum(np.array(m), np.array(c.getchannel('A'))))
@@ -105,6 +126,8 @@ def timer(im, t, t0, t1, v1, real=True):
     """clock badge counting 0 → v1 seconds while the wait is sped up"""
     if t < t0 - 0.2: return
     v = v1 * min(1, max(0, (t - t0) / max(0.01, t1 - t0))); a = fin(t, t0 - 0.2, 0.25)
+    if t0 <= t < t1: _reg(('tick', ST['shot'], int(v)), 'tick', -31)
+    if t >= t1: _reg(('chime', ST['shot']), 'chime', -25)
     badge(im, a, f'{v:4.1f} s' + ('  ×fast' if (t < t1 and real) else ''), AMB if t < t1 else GREEN)
 def badge(im, a, txt, col=AMB):
     if a <= 0: return
@@ -115,17 +138,20 @@ def badge(im, a, txt, col=AMB):
 def tag(im, a, txt, col=WHITE, tc=BLK, xy=(56, 56), size=34):
     """small corner label (BEFORE / AFTER / EDIT 1 …)"""
     if a <= 0: return
+    if a < 1: _reg(('tag', ST['shot'], txt), 'tap', -30)
     d = ImageDraw.Draw(im); f = mono(size, 700); w = d.textlength(txt, font=f) + 48; x, y = xy
     d.rounded_rectangle((x, y, x + w, y + size + 30), radius=12, fill=col + (int(240 * a),)); d.text((x + 24, y + (size + 30) / 2), txt, font=f, fill=tc + (int(255 * a),), anchor='lm')
 def stepcard(im, a, n, title, col=GEMB):
     """chapter label top-left: number chip + title"""
     if a <= 0: return
+    if a < 1: _reg(('step', title), 'swish', -30)
     d = ImageDraw.Draw(im); x = 50 - int(30 * (1 - a)); f = sg(44, 700); w = d.textlength(title, font=f) + 150
     d.rounded_rectangle((x, 44, x + w, 132), radius=26, fill=(12, 13, 20, int(225 * a)))
     d.ellipse((x + 18, 58, x + 78, 118), fill=col + (int(255 * a),)); d.text((x + 48, 88), str(n), font=sg(36, 800), fill=WHITE + (int(255 * a),), anchor='mm')
     d.text((x + 100, 88), title, font=f, fill=WHITE + (int(255 * a),), anchor='lm')
 def wipe2(im_a, im_b, k, vertical_line=True):
     """reveal im_b from the left up to k (0..1) with a white divider"""
+    if 0 < k < 1: _reg(('wipe', ST['shot']), 'wipe', -27)
     x = int(W * k); out = im_a.copy(); out.paste(im_b.crop((0, 0, x, H)), (0, 0))
     if 0 < k < 1: ImageDraw.Draw(out).rectangle((x - 3, 0, x + 3, H), fill=(255, 255, 255, 255))
     return out
@@ -136,6 +162,7 @@ def arrowline(im, p0, p1, col=AMB, a=1.0, w=7):
     for s in (-1, 1): d.line((x1, y1, x1 - 26 * math.cos(ang + s * 0.5), y1 - 26 * math.sin(ang + s * 0.5)), fill=col + (255,), width=w)
 def counter(im, cx, cy, a, val, fmt, size=150, col=WHITE, sub=None):
     if a <= 0: return
+    if a < 1: _reg(_k('cnt'), 'tap', -28)
     glow_text(im, (cx, cy), fmt.format(val), sg(size, 800), col, r=10)
     if sub: ImageDraw.Draw(im).text((cx, cy + size * 0.72), sub, font=mono(32, 700), fill=GREY + (255,), anchor='mm')
 
@@ -147,13 +174,19 @@ def enc_open(name):
 def render_seg(name, key, shots):
     """shots: dict(w=weight, rec=(a,b)|None, keys=[(sec, box)], img=fn(t,d)->RGBA, over=fn(im,t,d,cx), blur=[...], sfx=[(sec,name,gain)], cut=bool)"""
     D = VD[int(key[1:]) - 1]; tot = sum(s['w'] for s in shots); N = int(round(D * 30)); enc = enc_open(name); done = 0; tseg = 0.0; ev = []
+    AUTO.clear(); SEEN.clear()
     for i, s in enumerate(shots):
         n = int(round(N * sum(x['w'] for x in shots[:i + 1]) / tot)) - done; d = n / 30
-        for (ts, nm, g) in s.get('sfx', []): ev.append((tseg + ts, nm, g))
-        if i and not s.get('soft'): ev.append((max(0, tseg - 0.1), 'whoosh', -20))
+        for (ts, nm, g) in s.get('sfx', []):
+            if nm == 'click': ev.append((tseg + ts - 0.01, 'click', -21))  # real mouse clicks only; everything else is automatic
+        if i and not s.get('soft'): ev.append((max(0, tseg - 0.06), 'cut', -31))
+        if s.get('rec'):
+            for tk, _b in s.get('keys', []):
+                if tk > 0: ev.append((tseg + tk, 'swish', -31))
+        ST['shot'] = i
         rec = Rec(s['rec'][0], s['rec'][1], d, s.get('blur', ())) if s.get('rec') else None
         for j in range(n):
-            t = j / 30
+            t = j / 30; NOW[0] = tseg + t; ST['n'] = 0
             if rec:
                 fr = rec.get(); box = keybox(t, s.get('keys', [(0, WIDE_R)]))
                 im = Image.fromarray(crop(fr, box)).convert('RGBA'); cx = Cx(box)
@@ -166,7 +199,7 @@ def render_seg(name, key, shots):
             enc.stdin.write(im.convert('RGB').tobytes())
         if rec: rec.close()
         done += n; tseg += d
-    enc.stdin.close(); enc.wait(); json.dump(ev, open(f'{B}/sfx_{name}.json', 'w')); print(name, round(D, 2), flush=True)
+    enc.stdin.close(); enc.wait(); json.dump(sorted(ev + AUTO), open(f'{B}/sfx_{name}.json', 'w')); print(name, round(D, 2), flush=True)
 
 SOFA = EP + '/src/nb3_sofa.jpg'; GREENS = EP + '/out/t1_sofa_green.jpg'; V916 = EP + '/out/t4_final_916.jpg'
 CUP = EP + '/out/t5_cup_cutout.png'; CUPS = EP + '/src/nb3_cups.jpg'; ALLEY = EP + '/src/nb3_alley.jpg'; SIGN = EP + '/out/t6_chefchaouen_sign.jpg'
