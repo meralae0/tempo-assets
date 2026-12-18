@@ -1,0 +1,22 @@
+I gave ChopHub, a new AI clipping tool (launched 16 December 2026), my own 2:46 video and let it cut Shorts on its own. Free trial, Google sign-in, no credit card. Here is exactly what it picked, what it got wrong, and the settings I would use.
+
+0:00 The result
+0:16 What ChopHub does
+0:35 My test settings
+0:53 The wait (5 min 53 s)
+1:05 Clip 1: right start, wrong end
+1:19 What went wrong
+1:45 Its own scores
+2:00 Run 2 with new settings
+2:17 Verdict
+
+Run 1 settings: preset YouTube Shorts, 9:16, 30 to 58 seconds, auto captions, composition Auto, no instructions.
+Result: 2 clips, 49 s and 53 s, scored 39 and 31 out of 100 (Scene activity and WOW: 0/100). Processing: 5 min 53 s. Cost: 3 credits (1 credit = 1 minute of source video).
+
+Run 2 settings: captions Off, composition Keep full frame, Fewer better clips ON, instruction: "Each clip must be one complete edit: the prompt or tool, the wait, and the final result. Start and end on full sentences."
+Result: 1 clip, the same first 49 seconds, still ending mid-sentence. Double captions fixed.
+
+Best for: podcasts, webinars, interviews (people talking to a camera). For screen tutorials: turn its captions off and fix the first and last second yourself.
+
+The video I used: my Gemini free photo editor test on this channel.
+#AItools #YouTubeShorts #ChopHub #ContentCreation #BriefAI
