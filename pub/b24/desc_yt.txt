@@ -1,22 +1,18 @@
-I gave ChopHub, a new AI clipping tool (launched 16 December 2026), my own 2:46 video and let it cut Shorts on its own. Free trial, Google sign-in, no credit card. Here is exactly what it picked, what it got wrong, and the settings I would use.
+I gave ChopHub, a new AI clipping tool (launched 16 December 2026), 8 minutes of a NASA video podcast and let it cut Shorts on its own. Free trial, Google sign-in, no credit card. Here is exactly what it picked, what it got wrong, and what to check before you post.
 
 0:00 The result
-0:16 What ChopHub does
-0:35 My test settings
-0:53 The wait (5 min 53 s)
-1:05 Clip 1: right start, wrong end
-1:19 What went wrong
-1:45 Its own scores
-2:00 Run 2 with new settings
-2:17 Verdict
+0:20 What ChopHub does
+0:40 The test (NASA podcast, public domain)
+0:59 The wait (9 min 42 s)
+1:10 5 clips + YouTube chapters
+1:26 The 2 clean clips
+1:40 The 3 bad cuts
+1:57 Its own scores (+ my screen tutorial)
+2:12 Verdict
 
-Run 1 settings: preset YouTube Shorts, 9:16, 30 to 58 seconds, auto captions, composition Auto, no instructions.
-Result: 2 clips, 49 s and 53 s, scored 39 and 31 out of 100 (Scene activity and WOW: 0/100). Processing: 5 min 53 s. Cost: 3 credits (1 credit = 1 minute of source video).
+Settings: preset YouTube Shorts, 9:16, 30 to 58 seconds, automatic captions, composition Auto, no instructions.
+Result: 5 clips of 38 to 47 seconds, scored 54, 48, 44, 40 and 33 out of 100, plus 6 YouTube chapters. 2 clips start and end on full sentences, 3 are cut mid-sentence. One name misspelled in the captions. Processing: 9 min 42 s for 8 min of video. Cost: 1 credit per minute of video.
+On my own screen-recorded tutorial: 2 clips, scored 39 and 31, scene activity 0/100.
 
-Run 2 settings: captions Off, composition Keep full frame, Fewer better clips ON, instruction: "Each clip must be one complete edit: the prompt or tool, the wait, and the final result. Start and end on full sentences."
-Result: 1 clip, the same first 49 seconds, still ending mid-sentence. Double captions fixed.
-
-Best for: podcasts, webinars, interviews (people talking to a camera). For screen tutorials: turn its captions off and fix the first and last second yourself.
-
-The video I used: my Gemini free photo editor test on this channel.
-#AItools #YouTubeShorts #ChopHub #ContentCreation #BriefAI
+Source video: NASA, "Houston We Have a Podcast: Artemis Flight Directors" (images.nasa.gov, jsc2021m000179), extract 0:30 to 8:30. NASA material is not copyrighted; no NASA endorsement implied.
+#AItools #YouTubeShorts #ChopHub #Podcast #BriefAI

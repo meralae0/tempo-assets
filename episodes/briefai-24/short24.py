@@ -3,8 +3,8 @@ import sys, subprocess, json
 sys.path.insert(0, '/home/claude/tempo-assets/tools')
 from gfx_ai import sg, mono
 from PIL import Image, ImageDraw
-L = '/home/claude/tempo-assets/pub/b24/b24_long.mp4'; B = '/home/claude/b24'; OUT = '/home/claude/tempo-assets/pub/b24/b24_short.mp4'
-parts = [(0.0, 15.95), (64.8, 79.1)]
+L = '/home/claude/tempo-assets/pub/b24/b24_long.mp4'; B = '/home/claude/b24/n'; OUT = '/home/claude/tempo-assets/pub/b24/b24_short.mp4'
+parts = [(0.0, 20.1), (86.15, 99.85)]
 def card(lines, sub, path, col=(255, 214, 0)):
     im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 170
     for ln in lines:
@@ -15,8 +15,8 @@ def card(lines, sub, path, col=(255, 214, 0)):
     d.text((540, 1520), sub, font=sg(46, 700), fill=(255, 255, 255, 255), anchor='mm')
     d.text((540, 1800), 'BRIEF AI · full test on the channel', font=mono(34, 700), fill=(180, 186, 200, 255), anchor='mm')
     im.save(path)
-card(['AI cut my video', 'into Shorts'], 'ChopHub · real test', B + '/sh1.png')
-card(['Good pick…', 'bad ending'], 'Full test on the channel', B + '/sh2.png', (255, 120, 120))
+card(['AI cut a podcast', 'into Shorts'], 'ChopHub · real test', B + '/sh1.png')
+card(['2 of 5 clips', 'clean cuts'], 'Full test on the channel', B + '/sh2.png', (120, 230, 160))
 segs = []
 for i, (a, b) in enumerate(parts):
     o = f'{B}/shp{i}.mp4'
