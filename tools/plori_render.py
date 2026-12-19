@@ -12,14 +12,8 @@ while True:
 print('state',s.get("state"),round(time.time()-t0),'s'); 
 if s.get("state")!="done": print(json.dumps(s)[:2000]); sys.exit(1)
 print(json.dumps({k:v for k,v in s.items() if 'url' not in k})[:1500])
-def urls(o):
-  if isinstance(o,dict):
-    for k,v in o.items():
-      if isinstance(v,str) and v.startswith('http'): yield k,v
-      else: yield from urls(v)
-  elif isinstance(o,list):
-    for v in o: yield from urls(v)
-for k,u in urls(s):
-  ext='.mp4' if 'mp4' in u.split('?')[0] or 'video' in k else '.jpg'
-  dst=out if ext=='.mp4' else out.replace('.mp4','_sheet.jpg')
-  urllib.request.urlretrieve(u,dst); print(k,'->',dst)
+import subprocess
+for f in s.get("files",[]):
+  dst=out if f["media_type"]=="video/mp4" else out.replace('.mp4','_sheet.jpg')
+  subprocess.run(['curl','-sS','-o',dst,f["download_url"]],check=True)
+  assert hashlib.sha256(open(dst,'rb').read()).hexdigest()==f["sha256"]; print('->',dst)
